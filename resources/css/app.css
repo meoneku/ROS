@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Calm Neo-Brutalism design tokens (zero gradients, zero purple). */
+:root,
+[data-theme='matcha'] {
+    --ros-canvas: #F6F3EC;
+    --ros-surface: #FFFDF8;
+    --ros-muted: #EAE4D7;
+    --ros-ink: #1C1917;
+    --ros-ink-soft: #57534E;
+    --ros-accent: #5F7A61;
+    --ros-accent-soft: #DCE6DC;
+    --ros-accent-ink: #FFFDF8;
+    --ros-warn: #D9A05B;
+    --ros-warn-soft: #F7E8CF;
+    --ros-danger: #C85A3F;
+    --ros-danger-soft: #F5DDD6;
+    --ros-info: #3B6E75;
+    --ros-info-soft: #D6E5E7;
+}
+
+[data-theme='terracotta'] {
+    --ros-accent: #B85A3A;
+    --ros-accent-soft: #F2DFD5;
+    --ros-accent-ink: #FFFDF8;
+}
+
+[data-theme='coastal'] {
+    --ros-accent: #3B6E75;
+    --ros-accent-soft: #D6E5E7;
+    --ros-accent-ink: #FFFDF8;
+}
+
+@layer base {
+    html,
+    body {
+        background-color: var(--ros-canvas);
+        color: var(--ros-ink);
+        font-family: var(--font-sans);
+    }
+}
+
+.nb-card {
+    background-color: var(--ros-surface);
+    border: 2px solid var(--ros-ink);
+    box-shadow: 4px 4px 0 0 var(--ros-ink);
+}
+
+.nb-card-sm {
+    background-color: var(--ros-surface);
+    border: 2px solid var(--ros-ink);
+    box-shadow: 2px 2px 0 0 var(--ros-ink);
+}
+
+.nb-card-flat {
+    background-color: var(--ros-surface);
+    border: 2px solid var(--ros-ink);
+}
+
+.nb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid var(--ros-ink);
+    box-shadow: 3px 3px 0 0 var(--ros-ink);
+    font-weight: 700;
+    transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+    cursor: pointer;
+}
+
+.nb-btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 0 var(--ros-ink);
+}
+
+.nb-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 var(--ros-ink);
+}
+
+.nb-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.nb-input {
+    width: 100%;
+    background-color: var(--ros-surface);
+    color: var(--ros-ink);
+    border: 2px solid var(--ros-ink);
+    padding: 0.55rem 0.75rem;
+    font-size: 0.925rem;
+    outline: none;
+    transition: box-shadow 100ms ease;
+}
+
+.nb-input:focus {
+    box-shadow: 3px 3px 0 0 var(--ros-accent);
+}
+
+.nb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 2px solid var(--ros-ink);
+    padding: 0.15rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+/* Stepped keyframes avoid smooth blur or gradient shimmer for a thermal-ticket look. */
+@keyframes ros-ink-step {
+    0%, 100% {
+        background-color: #E2DACB;
+    }
+    50% {
+        background-color: #CEC4B0;
+    }
+}
+
+@keyframes ros-ticket-slide {
+    0% {
+        transform: translateY(6px);
+    }
+    50% {
+        transform: translateY(0px);
+    }
+    100% {
+        transform: translateY(6px);
+    }
+}
+
+@keyframes ros-plate-tick {
+    0%, 24% {
+        transform: rotate(0deg);
+    }
+    25%, 49% {
+        transform: rotate(90deg);
+    }
+    50%, 74% {
+        transform: rotate(180deg);
+    }
+    75%, 100% {
+        transform: rotate(270deg);
+    }
+}
+
+@keyframes ros-segment-fill {
+    0% {
+        background-color: var(--ros-surface);
+    }
+    35%, 80% {
+        background-color: var(--ros-accent);
+    }
+    100% {
+        background-color: var(--ros-surface);
+    }
+}
+
+.ros-skel-block {
+    border: 2px solid var(--ros-ink);
+    animation: ros-ink-step 1s steps(2, end) infinite;
+}
+
+.ros-skel-ticket {
+    animation: ros-ticket-slide 1.1s steps(3, end) infinite;
+}
+
+.ros-skel-plate {
+    animation: ros-plate-tick 1.6s steps(1, end) infinite;
+}
+
+.ros-skel-seg {
+    border: 2px solid var(--ros-ink);
+    animation: ros-segment-fill 1.2s steps(1, end) infinite;
+}
+
+.ros-skel-seg-1 { animation-delay: 0ms; }
+.ros-skel-seg-2 { animation-delay: 140ms; }
+.ros-skel-seg-3 { animation-delay: 280ms; }
+.ros-skel-seg-4 { animation-delay: 420ms; }
+.ros-skel-seg-5 { animation-delay: 560ms; }
+.ros-skel-seg-6 { animation-delay: 700ms; }
+
+@media print {
+    body {
+        background-color: #FFFFFF !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+}
